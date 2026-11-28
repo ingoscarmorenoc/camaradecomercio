@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ruta 4-20-40 | IA empresarial para la Cámara de Comercio</title>
+<meta name="description" content="Propuesta de formación virtual en inteligencia artificial empresarial para la Cámara de Comercio, por Oscar Moreno Contreras.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cobalt:#1F2FBF;
+  --cobalt-deep:#121B6E;
+  --sun:#FFC83D;
+  --red:#E5383B;
+  --paper:#F6F7FC;
+  --surface:#FFFFFF;
+  --ink:#141A3D;
+  --muted:#4F567A;
+  --line:#D9DCEE;
+  --step1:#FFC83D;
+  --step2:#5B6BFF;
+  --step3:#1F2FBF;
+  --on-step3:#FFFFFF;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --cobalt:#8C98FF;
+    --cobalt-deep:#0B1046;
+    --sun:#FFD25E;
+    --red:#FF6B6D;
+    --paper:#0C1030;
+    --surface:#151A45;
+    --ink:#EEF0FF;
+    --muted:#B3B8DD;
+    --line:#2A3170;
+    --step1:#FFD25E;
+    --step2:#6E7BFF;
+    --step3:#3946D6;
+    --on-step3:#FFFFFF;
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+body{
+  font-family:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+  background:var(--paper);color:var(--ink);font-size:1.06rem;line-height:1.6;
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+h1,h2,h3,.display{font-family:"Bricolage Grotesque","Arial Narrow",system-ui,sans-serif;line-height:1.05;letter-spacing:-.02em}
+a{color:var(--cobalt)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:4px}
+.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+.narrow{max-width:68ch}
+
+/* Barra superior */
+.top{
+  position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 88%,transparent);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px);
+}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:64px}
+.brand{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.15rem;text-decoration:none;color:var(--ink)}
+.brand span{color:var(--cobalt)}
+.top nav{display:flex;gap:1.2rem;overflow-x:auto}
+.top nav a{color:var(--muted);text-decoration:none;font-size:.95rem;white-space:nowrap}
+.top nav a:hover{color:var(--ink)}
+@media (max-width:760px){.top nav{display:none}}
+
+/* Hero */
+.hero{padding:4.5rem 0 3rem;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:end}
+.for{color:var(--muted);font-size:1rem;margin-bottom:1.2rem}
+.hero h1{font-size:clamp(2.5rem,5.6vw,4.6rem);font-weight:800;max-width:15ch}
+.hero p.lead{font-size:1.2rem;color:var(--muted);margin-top:1.4rem;max-width:46ch}
+.hero .by{margin-top:2rem;font-size:.98rem}
+.hero .by strong{color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.8rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.3rem;border-radius:999px;
+  font-weight:700;text-decoration:none;border:2px solid var(--cobalt);cursor:pointer;font-size:1rem;font-family:inherit
+}
+.btn.primary{background:var(--cobalt);color:var(--paper)}
+.btn.ghost{background:transparent;color:var(--cobalt)}
+
+/* Escalera */
+.stairs{display:flex;align-items:flex-end;gap:.7rem;height:420px}
+.step{
+  flex:1;border:none;cursor:pointer;border-radius:18px 18px 4px 4px;padding:1.1rem;
+  display:flex;flex-direction:column;justify-content:space-between;text-align:left;
+  transform-origin:bottom;animation:rise .9s cubic-bezier(.2,.8,.2,1) both;transition:transform .2s;
+  font-family:inherit
+}
+.step:hover{transform:translateY(-6px)}
+.step .h{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:3rem;line-height:1}
+.step .h small{font-size:1rem;font-weight:600;margin-left:.2rem}
+.step .t{font-size:.95rem;font-weight:700;line-height:1.3}
+.step.s1{height:24%;background:var(--step1);color:#1A1A1A;animation-delay:.1s}
+.step.s2{height:58%;background:var(--step2);color:#fff;animation-delay:.25s}
+.step.s3{height:100%;background:var(--step3);color:var(--on-step3);animation-delay:.4s}
+@keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.stairs-caption{font-size:.9rem;color:var(--muted);margin-top:.8rem}
+@media (max-width:860px){
+  .hero-grid{grid-template-columns:1fr}
+  .stairs{height:300px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .step{animation:none}
+  .step:hover{transform:none}
+}
+
+/* Secciones */
+section{padding:4.5rem 0}
+.sec-title{font-size:clamp(2rem,4vw,3rem);font-weight:800;max-width:20ch}
+.sec-intro{color:var(--muted);font-size:1.12rem;margin-top:1rem;max-width:60ch}
+.band{background:var(--cobalt-deep);color:#EEF0FF}
+.band .sec-intro{color:#C6CBF2}
+.band a{color:var(--sun)}
+
+/* Comparador */
+.compare{margin-top:2.5rem;display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.15)}
+.compare > div{padding:2rem}
+.compare .old{background:rgba(255,255,255,.04)}
+.compare .new{background:var(--sun);color:#1A1A1A}
+.compare h3{font-size:1.6rem;margin-bottom:1.2rem}
+.compare ul{list-style:none;display:grid;gap:1rem}
+.compare li{padding-left:1.8rem;position:relative}
+.compare .old li::before{content:"";position:absolute;left:0;top:.65em;width:12px;height:2px;background:#8E95C9}
+.compare .new li::before{content:"";position:absolute;left:0;top:.35em;width:12px;height:12px;border-radius:50%;background:var(--red)}
+.compare .old li{color:#C6CBF2}
+@media (max-width:760px){.compare{grid-template-columns:1fr}}
+
+/* Niveles */
+.levels{margin-top:2.5rem}
+.tabs{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:2rem}
+.tab{
+  border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;
+  padding:.7rem 1.2rem;font-family:inherit;font-weight:700;font-size:1rem;cursor:pointer
+}
+.tab[aria-selected="true"]{border-color:var(--cobalt);background:var(--cobalt);color:var(--paper)}
+.level-head{display:grid;grid-template-columns:auto 1fr;gap:1.5rem;align-items:center;margin-bottom:1.8rem}
+.level-hours{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:5.5rem;line-height:.9;color:var(--cobalt)}
+.level-hours small{font-size:1.4rem}
+.level-desc{color:var(--muted);max-width:56ch}
+.programs{display:grid;gap:1rem}
+.prog{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.prog > button{
+  width:100%;background:none;border:none;text-align:left;cursor:pointer;color:inherit;font-family:inherit;
+  display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:center;padding:1.4rem 1.6rem
+}
+.prog h3{font-size:1.45rem;font-weight:700}
+.prog .who{color:var(--muted);font-size:.98rem;margin-top:.3rem}
+.prog .plus{width:40px;height:40px;border-radius:50%;border:2px solid var(--cobalt);display:grid;place-items:center;color:var(--cobalt);font-size:1.4rem;transition:transform .25s}
+.prog[data-open="true"] .plus{transform:rotate(45deg);background:var(--cobalt);color:var(--paper)}
+.prog .body{display:none;padding:0 1.6rem 1.6rem;grid-template-columns:1.2fr .8fr;gap:2rem}
+.prog[data-open="true"] .body{display:grid}
+.prog .body h4{font-family:"Bricolage Grotesque",sans-serif;font-size:1.05rem;margin:1rem 0 .4rem}
+.prog .body ol{padding-left:1.3rem;display:grid;gap:.3rem}
+.deliver{background:var(--sun);color:#1A1A1A;border-radius:16px;padding:1.3rem;align-self:start;margin-top:1rem}
+.deliver strong{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:1.15rem;margin-bottom:.4rem}
+@media (max-width:760px){.prog .body{grid-template-columns:1fr;gap:0}.level-hours{font-size:4rem}}
+
+/* Configurador */
+.config{margin-top:2.5rem;display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start}
+.q{margin-bottom:1.6rem}
+.q legend{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:1.2rem;margin-bottom:.8rem}
+.q fieldset{border:none}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{
+  display:inline-block;padding:.6rem 1rem;border-radius:999px;border:2px solid var(--line);
+  background:var(--surface);cursor:pointer;font-weight:700;font-size:.97rem
+}
+.chip input:checked + span{border-color:var(--red);background:var(--red);color:#fff}
+.chip input:focus-visible + span{outline:3px solid var(--sun);outline-offset:2px}
+.result{
+  background:var(--cobalt);color:#fff;border-radius:24px;padding:2rem;min-height:280px;
+  display:flex;flex-direction:column;justify-content:space-between;gap:1.2rem
+}
+.result .kicker{color:#C9CEFF;font-size:.98rem}
+.result h3{font-size:2rem;font-weight:800}
+.result p{color:#E1E4FF}
+.result .btn{border-color:var(--sun);background:var(--sun);color:#1A1A1A;align-self:flex-start}
+@media (max-width:860px){.config{grid-template-columns:1fr}}
+
+/* Calculadora */
+.calc{margin-top:2.5rem;display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center}
+.slider{margin-bottom:1.6rem}
+.slider label{display:flex;justify-content:space-between;font-weight:700;margin-bottom:.5rem}
+.slider output{font-family:"Bricolage Grotesque",sans-serif;font-size:1.3rem;color:var(--sun)}
+input[type=range]{width:100%;accent-color:var(--sun);height:28px}
+.big{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(3.5rem,8vw,6rem);line-height:1;color:var(--sun)}
+.big-label{font-size:1.15rem;margin-top:.5rem}
+.equiv{margin-top:1.5rem;color:#C6CBF2;font-size:1rem}
+.note{font-size:.88rem;color:#A9AFE0;margin-top:1.5rem;max-width:52ch}
+@media (max-width:860px){.calc{grid-template-columns:1fr}}
+
+/* Modelo */
+.model{margin-top:2.5rem;display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.model .item h3{font-size:1.3rem;margin-bottom:.5rem}
+.model .item p{color:var(--muted)}
+.ratio{grid-column:1/-1;display:flex;height:64px;border-radius:14px;overflow:hidden;font-weight:700}
+.ratio div{display:flex;align-items:center;padding:0 1.2rem}
+.ratio .a{flex:7;background:var(--cobalt);color:var(--paper)}
+.ratio .b{flex:3;background:var(--line);color:var(--ink)}
+@media (max-width:760px){.model{grid-template-columns:1fr}}
+
+/* Piloto */
+.pilot{margin-top:2.5rem;list-style:none;counter-reset:p;display:grid;gap:0;border-left:3px solid var(--cobalt);margin-left:1rem}
+.pilot li{counter-increment:p;position:relative;padding:0 0 2rem 2.4rem}
+.pilot li::before{
+  content:counter(p);position:absolute;left:-1.25rem;top:-.1rem;width:2.3rem;height:2.3rem;border-radius:50%;
+  background:var(--cobalt);color:var(--paper);display:grid;place-items:center;font-family:"Bricolage Grotesque",sans-serif;font-weight:800
+}
+.pilot h3{font-size:1.3rem}
+.pilot p{color:var(--muted);max-width:60ch}
+
+/* Autor */
+.author{display:grid;grid-template-columns:auto 1fr;gap:2rem;align-items:center;margin-top:2rem}
+.mono{
+  width:150px;height:150px;border-radius:50%;background:var(--sun);color:#1A1A1A;display:grid;place-items:center;
+  font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:3.2rem
+}
+.author h3{font-size:2rem}
+.author .role{color:var(--muted);font-size:1.1rem;margin:.3rem 0 1rem}
+@media (max-width:640px){.author{grid-template-columns:1fr}}
+footer{padding:2rem 0 3rem;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio">Ruta <span>4-20-40</span></a>
+    <nav aria-label="Secciones">
+      <a href="#diferencia">La diferencia</a>
+      <a href="#ruta">Programas</a>
+      <a href="#configurador">Configurador</a>
+      <a href="#impacto">Impacto</a>
+      <a href="#piloto">Piloto</a>
+      <a href="#autor">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="for">Propuesta para la Gerencia de Formación Profesional, Cámara de Comercio</p>
+        <h1>Experiencias de aprendizaje en IA que transforman empresas.</h1>
+        <p class="lead">Una ruta virtual de inteligencia artificial empresarial en tres alturas: talleres de 4 horas, cursos de 20 horas y programas de 40 horas. En todos, la empresa trabaja su propio caso y se lleva un resultado aplicado.</p>
+        <div class="btns">
+          <a class="btn primary" href="#ruta">Ver los 9 programas</a>
+          <a class="btn ghost" href="#configurador">Encontrar el programa ideal</a>
+        </div>
+        <p class="by">Propuesta de <strong>Oscar Moreno Contreras</strong>, Consultor en Transformación Digital</p>
+      </div>
+      <div>
+        <div class="stairs" role="group" aria-label="Niveles de la ruta">
+          <button class="step s1" data-go="4"><span class="t">Talleres: activar</span><span class="h">4<small>h</small></span></button>
+          <button class="step s2" data-go="20"><span class="t">Cursos: construir capacidad</span><span class="h">20<small>h</small></span></button>
+          <button class="step s3" data-go="40"><span class="t">Programas: transformar con un piloto</span><span class="h">40<small>h</small></span></button>
+        </div>
+        <p class="stairs-caption">La altura de cada peldaño es proporcional a sus horas. Toque uno para abrirlo.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIFERENCIA -->
+  <section class="band" id="diferencia">
+    <div class="wrap">
+      <h2 class="sec-title">De conocer la IA a usarla en el negocio</h2>
+      <p class="sec-intro">El mercado ya ofrece charlas y cursos de herramientas. Las empresas afiliadas necesitan el paso siguiente: aplicar la IA en sus procesos, con resultados que puedan medir.</p>
+      <div class="compare">
+        <div class="old">
+          <h3>Formación habitual en IA</h3>
+          <ul>
+            <li>Charlas de sensibilización de 1 a 2 horas</li>
+            <li>Centrada en una herramienta (ChatGPT, Copilot)</li>
+            <li>Mismo contenido para todos los cargos</li>
+            <li>Termina con un certificado de asistencia</li>
+            <li>Sin seguimiento después de la sesión</li>
+          </ul>
+        </div>
+        <div class="new">
+          <h3>Ruta 4-20-40</h3>
+          <ul>
+            <li>Ruta progresiva: el taller abre la puerta al curso y al programa</li>
+            <li>Centrada en procesos de negocio y en el rol del participante</li>
+            <li>Casos de los sectores y clústeres de cada región</li>
+            <li>Termina con un entregable funcionando en la empresa</li>
+            <li>Demo day y seguimiento a 30 días con indicadores</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RUTA -->
+  <section id="ruta">
+    <div class="wrap">
+      <h2 class="sec-title">Nueve programas, tres alturas</h2>
+      <p class="sec-intro">Todos son 100 % virtuales, con sesiones en vivo y aula en LMS. Pueden ofrecerse abiertos (multiempresa) o cerrados para una empresa o un clúster.</p>
+      <div class="levels">
+        <div class="tabs" role="tablist" aria-label="Niveles">
+          <button class="tab" role="tab" data-level="4" aria-selected="true">Talleres de 4 horas</button>
+          <button class="tab" role="tab" data-level="20" aria-selected="false">Cursos de 20 horas</button>
+          <button class="tab" role="tab" data-level="40" aria-selected="false">Programas de 40 horas</button>
+        </div>
+        <div id="level-panel" role="tabpanel" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONFIGURADOR -->
+  <section id="configurador" style="background:var(--surface);border-block:1px solid var(--line)">
+    <div class="wrap">
+      <h2 class="sec-title">¿Qué necesita la empresa?</h2>
+      <p class="sec-intro">Elija el área y la profundidad. El configurador muestra el programa que mejor responde, como lo vería una empresa afiliada al inscribirse.</p>
+      <div class="config">
+        <form id="cfg" onsubmit="return false">
+          <div class="q"><fieldset>
+            <legend>Área que se quiere fortalecer</legend>
+            <div class="chips" id="roles"></div>
+          </fieldset></div>
+          <div class="q"><fieldset>
+            <legend>Profundidad buscada</legend>
+            <div class="chips" id="depths"></div>
+          </fieldset></div>
+        </form>
+        <div class="result" id="cfg-result" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMPACTO -->
+  <section class="band" id="impacto">
+    <div class="wrap">
+      <h2 class="sec-title">Lo que puede significar para la región</h2>
+      <p class="sec-intro">Mueva los valores para estimar el tiempo productivo que liberaría una cohorte de empresas al adoptar lo aprendido.</p>
+      <div class="calc">
+        <div>
+          <div class="slider">
+            <label for="emp">Empresas participantes <output id="o-emp">40</output></label>
+            <input type="range" id="emp" min="10" max="300" step="10" value="40">
+          </div>
+          <div class="slider">
+            <label for="per">Personas formadas por empresa <output id="o-per">3</output></label>
+            <input type="range" id="per" min="1" max="15" step="1" value="3">
+          </div>
+          <div class="slider">
+            <label for="hrs">Horas ahorradas por persona a la semana <output id="o-hrs">2</output></label>
+            <input type="range" id="hrs" min="1" max="10" step="1" value="2">
+          </div>
+        </div>
+        <div>
+          <div class="big" id="total">11.040</div>
+          <p class="big-label">horas productivas liberadas al año</p>
+          <p class="equiv" id="equiv"></p>
+          <p class="note">Estimación con 46 semanas laborales al año. Los valores son supuestos editables; el impacto real se mide en el seguimiento a 30 días de cada cohorte.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODELO -->
+  <section id="modelo">
+    <div class="wrap">
+      <h2 class="sec-title">Cómo se aprende en la ruta</h2>
+      <p class="sec-intro">Aprendizaje basado en retos: cada participante trabaja con un caso real de su empresa desde la primera sesión.</p>
+      <div class="model">
+        <div class="ratio" aria-label="Distribución del tiempo en sesión">
+          <div class="a">70 % práctica guiada en herramientas reales</div>
+          <div class="b">30 % concepto</div>
+        </div>
+        <div class="item"><h3>Diagnóstico de entrada</h3><p>Una autoevaluación breve de madurez en IA agrupa a los participantes por nivel y ajusta los ejemplos.</p></div>
+        <div class="item"><h3>Kit por rol y sector</h3><p>Biblioteca de instrucciones y plantillas descargables para usar al día siguiente en el puesto de trabajo.</p></div>
+        <div class="item"><h3>Uso responsable</h3><p>Protección de datos personales (Ley 1581 de 2012), propiedad intelectual y supervisión humana en todos los niveles.</p></div>
+        <div class="item"><h3>Reto aplicado</h3><p>El caso propio se convierte en un entregable, con retroalimentación del facilitador.</p></div>
+        <div class="item"><h3>Demo day virtual</h3><p>Las empresas presentan resultados en los cursos de 20 y 40 horas: aprendizaje entre pares y networking.</p></div>
+        <div class="item"><h3>Seguimiento a 30 días</h3><p>Una sesión posterior verifica la adopción y recoge los indicadores de impacto para la Cámara de Comercio.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PILOTO -->
+  <section id="piloto" style="background:var(--surface);border-block:1px solid var(--line)">
+    <div class="wrap">
+      <h2 class="sec-title">Un piloto para empezar</h2>
+      <p class="sec-intro">Una forma de validar la ruta con bajo riesgo y resultados visibles en pocas semanas.</p>
+      <ol class="pilot">
+        <li><h3>Lanzamiento con un taller abierto de 4 horas</h3><p>Convocatoria amplia a empresas afiliadas. El diagnóstico de entrada identifica a quienes están listos para el siguiente nivel.</p></li>
+        <li><h3>Primera cohorte de un curso de 20 horas</h3><p>El programa con mayor interés en el taller, con demo day al cierre.</p></li>
+        <li><h3>Seguimiento a 30 días e informe de resultados</h3><p>Entregables implementados, horas ahorradas reportadas, satisfacción y conversión de taller a curso.</p></li>
+        <li><h3>Escalamiento</h3><p>Programas de 40 horas, versiones por clúster y formación in company a partir de los resultados.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- AUTOR -->
+  <section id="autor">
+    <div class="wrap">
+      <h2 class="sec-title">Conversemos</h2>
+      <div class="author">
+        <div class="mono" aria-hidden="true">OM</div>
+        <div>
+          <h3>Oscar Moreno Contreras</h3>
+          <p class="role">Consultor en Transformación Digital. Consultoría y formación virtual para empresas.</p>
+          <div class="btns" style="margin-top:0">
+            <a class="btn primary" href="mailto:ofmcontreras@gmail.com?subject=Ruta%204-20-40%20%7C%20C%C3%A1mara%20de%20Comercio">Agendar una reunión</a>
+            <a class="btn ghost" href="https://www.linkedin.com/in/omorenoc/" target="_blank" rel="noopener">Ver perfil en LinkedIn</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Ruta 4-20-40. Propuesta de formación en IA empresarial elaborada por Oscar Moreno Contreras para la Cámara de Comercio, 2026.</div>
+</footer>
+
+<script>
+const LEVELS = {
+  "4": {
+    hours: "4", desc: "La puerta de entrada. Una sesión en vivo de 4 horas (o dos de 2 horas) con un entregable concreto y un diagnóstico que orienta hacia los cursos de mayor duración.",
+    programs: [
+      {id:"t1", title:"Tu asistente de IA en 4 horas", who:"Emprendedores, dueños de MiPymes y líderes de área",
+       goal:"Configurar un asistente personalizado (GPT, Gem o agente de Copilot) que responda con la información de la propia empresa.",
+       modules:["Qué es un asistente personalizado y para qué sirve","Instrucciones y base de conocimiento de la empresa","Casos de atención al cliente, ventas y procesos internos","Cuidados con datos sensibles"],
+       deliver:"Un asistente funcionando, probado con preguntas reales del negocio."},
+      {id:"t2", title:"Prompting estratégico por rol", who:"Colaboradores de gerencia, área comercial y operaciones",
+       goal:"Dominar técnicas de instrucción para obtener resultados profesionales y verificables en las tareas del cargo.",
+       modules:["Estructura de una buena instrucción","Encadenamiento de tareas","Análisis de documentos y datos","Verificación de errores y sesgos","Laboratorio por rol"],
+       deliver:"Kit personal de 15 instrucciones validadas para las tareas recurrentes del cargo."},
+      {id:"t3", title:"Radar de oportunidades de IA", who:"Gerentes generales, juntas directivas y dueños de empresa",
+       goal:"Identificar y priorizar dónde la IA genera valor en la propia organización.",
+       modules:["Panorama de IA generativa y agéntica en 2026","Casos de empresas latinoamericanas","Matriz de impacto y esfuerzo","Riesgos y uso responsable"],
+       deliver:"Mapa priorizado con tres iniciativas de IA y el primer paso de cada una."}
+    ]
+  },
+  "20": {
+    hours: "20", desc: "Capacidad instalada en un equipo. 16 horas en vivo y 4 de trabajo autónomo en el LMS, con reto aplicado, demo day y seguimiento a 30 días.",
+    programs: [
+      {id:"c1", title:"Automatización inteligente sin código", who:"Líderes de procesos administrativos, financieros y operativos",
+       goal:"Diseñar flujos automatizados que integren IA con las herramientas que la empresa ya usa: correo, hojas de cálculo, CRM y formularios.",
+       modules:["Mapeo de procesos y selección de candidatos a automatizar","Herramientas sin código: Power Automate, Make, Zapier, n8n","IA dentro del flujo: clasificar, resumir y extraer datos","Control, costos y mantenimiento"],
+       deliver:"Un flujo automatizado funcionando en un proceso real, con estimación de horas ahorradas al mes."},
+      {id:"c2", title:"IA para crecer en ventas, marketing y servicio", who:"Equipos comerciales, de mercadeo y de servicio al cliente",
+       goal:"Aplicar IA en todo el ciclo del cliente, desde la prospección hasta la posventa.",
+       modules:["Investigación de mercado y perfiles de cliente","Contenido multicanal y piezas visuales","Prospección, propuestas comerciales y seguimiento","Asistentes de atención y análisis de satisfacción"],
+       deliver:"Plan comercial de 90 días con piezas, mensajes y un asistente de atención listos para usar."},
+      {id:"c3", title:"Liderazgo para la adopción de IA", who:"Gerentes, líderes de talento humano y mandos medios",
+       goal:"Liderar la adopción de IA en los equipos cuidando cultura, productividad y bienestar.",
+       modules:["Impacto de la IA en roles y competencias","Diseño de pilotos y métricas de adopción","Resistencia al cambio, comunicación y aprendizaje continuo","Política interna de uso responsable"],
+       deliver:"Hoja de ruta de adopción para un área, con una política de uso lista para aprobación."}
+    ]
+  },
+  "40": {
+    hours: "40", desc: "Transformación con proyecto. 30 horas en vivo y 10 de trabajo autónomo y mentoría, con proyecto final en demo day y certificación de la Cámara de Comercio.",
+    programs: [
+      {id:"p1", title:"Transformación empresarial con IA: del diagnóstico al piloto", who:"Equipos directivos (2 o 3 personas por empresa)",
+       goal:"Diseñar e iniciar la estrategia de IA de la organización con un piloto medible.",
+       modules:["IA generativa y agéntica para directivos","Diagnóstico de madurez digital y de datos","Priorización de casos de uso","Modelo de negocio, costos y retorno","Selección de proveedores y herramientas","Gobierno, riesgos y cumplimiento","Diseño y lanzamiento del piloto","Métricas y escalamiento"],
+       deliver:"Estrategia de IA de la empresa con un piloto en marcha y su tablero de indicadores."},
+      {id:"p2", title:"Agentes de IA para la empresa", who:"Líderes de innovación, tecnología, operaciones y emprendedores digitales",
+       goal:"Diseñar, construir y gobernar agentes de IA que ejecuten tareas de negocio bajo supervisión humana.",
+       modules:["De asistentes a agentes: conceptos y arquitectura","Diseño del agente: objetivos, herramientas y límites","Conexión con datos y aplicaciones","Plataformas sin código y de bajo código","Pruebas, supervisión y control de errores","Seguridad y privacidad","Costos y medición de desempeño","Despliegue en un proceso real"],
+       deliver:"Un agente funcional en un proceso de la empresa (cotizaciones, atención de primer nivel o conciliaciones) con protocolo de supervisión."},
+      {id:"p3", title:"Analítica de datos con IA para decidir", who:"Profesionales de finanzas, planeación, operaciones y comercial, sin programación",
+       goal:"Convertir los datos de la empresa en decisiones usando IA para análisis, visualización y pronóstico.",
+       modules:["Cultura y calidad de datos","Preparación de datos con apoyo de IA","Análisis exploratorio conversacional","Tableros en Power BI, Looker Studio o Excel con Copilot","Pronósticos y escenarios","Narrativa ejecutiva de datos","Privacidad y ética","Integración en la rutina de gestión"],
+       deliver:"Tablero de decisión con recomendaciones, presentado como informe ejecutivo a la gerencia."}
+    ]
+  }
+};
+
+const ALL = {};
+Object.entries(LEVELS).forEach(([h,l]) => l.programs.forEach(p => ALL[p.id] = {...p, hours:h}));
+
+const panel = document.getElementById("level-panel");
+function renderLevel(h, openId){
+  const l = LEVELS[h];
+  document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", t.dataset.level === h));
+  panel.innerHTML = `
+    <div class="level-head">
+      <div class="level-hours">${l.hours}<small>h</small></div>
+      <p class="level-desc">${l.desc}</p>
+    </div>
+    <div class="programs">
+      ${l.programs.map(p => `
+        <article class="prog" id="prog-${p.id}" data-open="${p.id===openId}">
+          <button aria-expanded="${p.id===openId}" aria-controls="body-${p.id}">
+            <div><h3>${p.title}</h3><p class="who">${p.who}</p></div>
+            <span class="plus" aria-hidden="true">+</span>
+          </button>
+          <div class="body" id="body-${p.id}">
+            <div>
+              <h4>Objetivo</h4><p>${p.goal}</p>
+              <h4>Contenidos</h4><ol>${p.modules.map(m=>`<li>${m}</li>`).join("")}</ol>
+            </div>
+            <div class="deliver"><strong>La empresa se lleva</strong>${p.deliver}</div>
+          </div>
+        </article>`).join("")}
+    </div>`;
+  panel.querySelectorAll(".prog > button").forEach(b => b.addEventListener("click", () => {
+    const art = b.parentElement, open = art.dataset.open === "true";
+    art.dataset.open = !open; b.setAttribute("aria-expanded", !open);
+  }));
+}
+document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => renderLevel(t.dataset.level)));
+document.querySelectorAll(".step").forEach(s => s.addEventListener("click", () => {
+  renderLevel(s.dataset.go);
+  document.getElementById("ruta").scrollIntoView();
+}));
+renderLevel("4");
+
+/* Configurador */
+const ROLES = [
+  ["ger","Gerencia y dirección"],["com","Ventas y marketing"],["ops","Procesos y operaciones"],
+  ["th","Talento humano"],["dat","Finanzas y datos"],["inn","Innovación y tecnología"]
+];
+const DEPTHS = [["4","Una primera experiencia (4 h)"],["20","Capacidad en un equipo (20 h)"],["40","Transformación con proyecto (40 h)"]];
+const MAP = {
+  ger:{4:"t3",20:"c3",40:"p1"}, com:{4:"t2",20:"c2",40:"p2"}, ops:{4:"t1",20:"c1",40:"p2"},
+  th:{4:"t2",20:"c3",40:"p1"}, dat:{4:"t2",20:"c1",40:"p3"}, inn:{4:"t1",20:"c1",40:"p2"}
+};
+function chips(el, name, items, checked){
+  document.getElementById(el).innerHTML = items.map(([v,l]) =>
+    `<label class="chip"><input type="radio" name="${name}" value="${v}" ${v===checked?"checked":""}><span>${l}</span></label>`).join("");
+}
+chips("roles","role",ROLES,"ger");
+chips("depths","depth",DEPTHS,"20");
+function updateCfg(){
+  const f = document.getElementById("cfg");
+  const r = f.role.value, d = f.depth.value, p = ALL[MAP[r][d]];
+  document.getElementById("cfg-result").innerHTML = `
+    <div><p class="kicker">Programa recomendado, ${p.hours} horas</p><h3>${p.title}</h3></div>
+    <p>${p.deliver}</p>
+    <button class="btn" type="button" id="see-prog">Ver el programa completo</button>`;
+  document.getElementById("see-prog").addEventListener("click", () => {
+    renderLevel(p.hours, p.id);
+    document.getElementById("prog-"+p.id).scrollIntoView();
+  });
+}
+document.getElementById("cfg").addEventListener("change", updateCfg);
+updateCfg();
+
+/* Calculadora */
+const fmt = n => n.toLocaleString("es-CO");
+function calc(){
+  const e = +emp.value, p = +per.value, h = +hrs.value;
+  document.getElementById("o-emp").textContent = e;
+  document.getElementById("o-per").textContent = p;
+  document.getElementById("o-hrs").textContent = h;
+  const total = e*p*h*46;
+  document.getElementById("total").textContent = fmt(total);
+  document.getElementById("equiv").textContent =
+    `Equivale a ${fmt(Math.round(total/8))} jornadas laborales de 8 horas, en ${fmt(e*p)} personas formadas.`;
+}
+["emp","per","hrs"].forEach(id => document.getElementById(id).addEventListener("input", calc));
+calc();
+</script>
+</body>
+</html>
